@@ -43,7 +43,7 @@ Hold OK on a film and choose **Film Nerd**. Left and right turn the pages. OK go
 - No Restoration page only means the article doesn't mention one.
 - Wikipedia, Wikidata and TMDB are asked about the film you open, so they can tell which one it is.
 
-## For skin makers
+## A button for your skin
 
 [Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) has a button for it on Details, and you can add one to yours. It needs two things from the add-on:
 
@@ -116,8 +116,6 @@ If the pictures don't show, use their full address instead: `file:///sdcard/Andr
 - Change `311` to an `id` your window doesn't use. In the second example it's there three times.
 - `fill`, `focus`, `text`, `onfocus` and `body` are Skimpy Pyjamas' names or similar. Use the colours and fonts from your own `<colors>` and `<fonts>`.
 - To move or resize the picture, keep it centred: `left` and `top` are half of what's left after taking its size from the button's.
-
-To change how the pages themselves look, see [THEMING.md](THEMING.md).
 
 ## Credits
 
