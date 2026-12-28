@@ -1,0 +1,15 @@
+<addon id="filmnerd" name="Film Nerd" version="1.1" author="DanaramaPyjama" api="1">
+  <summary>How a film was made, who made it, what else they made, and when it came out on disc and digital.</summary>
+  <page title="Film Nerd">
+    <row list="pages" title="Film Nerd" style="landscape"/>
+  </page>
+  <menu id="filmnerd" label="Film Nerd" types="movie"/>
+  <setting id="tmdb" type="password" label="TMDB key" description="Optional. Adds disc and digital release dates. Get one free at themoviedb.org, under Settings, API. Either kind works." default=""/>
+  <permissions>
+    <web>en.wikipedia.org</web>
+    <web>www.wikidata.org</web>
+    <web>query.wikidata.org</web>
+    <web>api.themoviedb.org</web>
+    <library/>
+  </permissions>
+</addon>

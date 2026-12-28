@@ -1,0 +1,33 @@
+<window name="people">
+  <defaultcontrol>51</defaultcontrol>
+  <background>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><color>paper</color></control>
+    <control type="image"><width>1920</width><height>1080</height><texture>$INFO[Addon.Info(art)]</texture><aspectratio>scale</aspectratio><blur>60</blur><colordiffuse>dimart</colordiffuse><fadetime>0</fadetime></control>
+  </background>
+  <controls>
+    <control type="label"><left>120</left><top>130</top><width>1300</width><height>96</height><font>title</font><textcolor>ink</textcolor><aligny>center</aligny><label>The people behind it</label></control>
+    <control type="image"><left>120</left><top>246</top><width>72</width><height>3</height><color>accent</color></control>
+    <control type="list" id="51">
+      <top>300</top>
+      <width>1920</width>
+      <height>640</height>
+      <content>Addon(people)</content>
+      <itemgap>0</itemgap>
+      <padding start="120" end="85"/>
+      <focusposition>120</focusposition>
+      <scrolltime>300</scrolltime>
+      <onup>noop</onup>
+      <ondown>noop</ondown>
+      <onleft>noop</onleft>
+      <onright>noop</onright>
+      <itemlayout width="343" height="640">
+        <control type="group">
+          <top>10</top>
+          <width>308</width>
+          <height>620</height>
+          <control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>nobody.jpg</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="label"><left>0</left><top>0</top><width>308</width><height>410</height><align>center</align><aligny>center</aligny><font>initials</font><textcolor>initials</textcolor><label>$INFO[ListItem.Meta]</label></control><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>$INFO[ListItem.Art(thumb)]</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><radius>4</radius><color>none</color><border size="4">glow</border><visible>ListItem.HasFocus</visible></control><control type="grouplist"><left>0</left><top>428</top><width>308</width><height>190</height><orientation>vertical</orientation><itemgap>4</itemgap><control type="textbox"><width>308</width><font>name</font><textcolor>ink</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[ListItem.Title]</label></control><control type="textbox"><width>308</width><font>caption</font><textcolor>soft</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[ListItem.Label2]</label></control></control>
+        </control>
+      </itemlayout>
+    </control>
+  </controls>
+</window>

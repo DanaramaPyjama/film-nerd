@@ -1,0 +1,359 @@
+<window name="reader">
+  <!-- Every page is one item, as wide as the screen. Its badge says how it's laid out. Made by a script, which is why the lines are long. -->
+  <defaultcontrol>41</defaultcontrol>
+  <background>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><color>paper</color></control>
+    <control type="image"><width>1920</width><height>1080</height><texture>$INFO[Container(41).ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio><blur>60</blur><colordiffuse>dimart</colordiffuse><fadetime>0</fadetime></control>
+  </background>
+  <controls>
+    <control type="fixedlist" id="41">
+      <width>1920</width>
+      <height>1080</height>
+      <content>Addon(pages)</content>
+      <itemgap>0</itemgap>
+      <focusposition>0</focusposition>
+      <scrolltime>520</scrolltime>
+      <onup>noop</onup>
+      <ondown condition="Integer.IsEqual(Container(41).CurrentItem,2) + Integer.IsGreater(Container(42).NumItems,0)">SetFocus(42)</ondown>
+      <ondown condition="!Integer.IsEqual(Container(41).CurrentItem,2)">noop</ondown>
+      <onleft>noop</onleft>
+      <onright>noop</onright>
+      <!-- OK: the people page opens the people. Any other goes back to the contents, which are always page 2. -->
+      <onclick condition="String.IsEqual(Container(41).ListItem.Badge,people)">RunScript(crew)</onclick>
+      <!-- One line for each page, as Control.Move needs a plain number. -->
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,1) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,1)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,3) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-1)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,4) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-2)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,5) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-3)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,6) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-4)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,7) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-5)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,8) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-6)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,9) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-7)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,10) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-8)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,11) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-9)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,12) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-10)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,13) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-11)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,14) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-12)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,15) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-13)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,16) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-14)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,17) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-15)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,18) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-16)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,19) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-17)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,20) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-18)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,21) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-19)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,22) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-20)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,23) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-21)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,24) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-22)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,25) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-23)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,26) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-24)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,27) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-25)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,28) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-26)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,29) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-27)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,30) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-28)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,31) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-29)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,32) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-30)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,33) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-31)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,34) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-32)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,35) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-33)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,36) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-34)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,37) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-35)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,38) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-36)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,39) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-37)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,40) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-38)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,41) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-39)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,42) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-40)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,43) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-41)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,44) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-42)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,45) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-43)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,46) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-44)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,47) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-45)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,48) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-46)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,49) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-47)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,50) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-48)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,51) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-49)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,52) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-50)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,53) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-51)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,54) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-52)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,55) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-53)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,56) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-54)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,57) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-55)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,58) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-56)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,59) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-57)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,60) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-58)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,61) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-59)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,62) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-60)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,63) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-61)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,64) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-62)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,65) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-63)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,66) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-64)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,67) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-65)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,68) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-66)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,69) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-67)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,70) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-68)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,71) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-69)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,72) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-70)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,73) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-71)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,74) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-72)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,75) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-73)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,76) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-74)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,77) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-75)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,78) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-76)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,79) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-77)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,80) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-78)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,81) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-79)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,82) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-80)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,83) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-81)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,84) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-82)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,85) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-83)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,86) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-84)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,87) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-85)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,88) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-86)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,89) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-87)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,90) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-88)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,91) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-89)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,92) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-90)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,93) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-91)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,94) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-92)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,95) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-93)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,96) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-94)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,97) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-95)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,98) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-96)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,99) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-97)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,100) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-98)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,101) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-99)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,102) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-100)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,103) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-101)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,104) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-102)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,105) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-103)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,106) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-104)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,107) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-105)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,108) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-106)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,109) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-107)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,110) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-108)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,111) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-109)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,112) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-110)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,113) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-111)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,114) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-112)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,115) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-113)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,116) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-114)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,117) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-115)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,118) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-116)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + Integer.IsEqual(Container(41).CurrentItem,119) + !String.IsEqual(Container(41).ListItem.Badge,people)">Control.Move(41,-117)</onclick>
+      <onclick condition="Integer.IsGreater(Container(42).NumItems,0) + !String.IsEqual(Container(41).ListItem.Badge,people)">SetFocus(42)</onclick>
+      <itemlayout width="1920" height="1080">
+        <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><color>paper</color><visible>String.IsEqual(ListItem.Badge,cover)</visible></control>
+        <control type="group"><width>1920</width><height>1080</height><visible>String.IsEqual(ListItem.Badge,cover)</visible>
+          <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>$INFO[ListItem.Art(fanart)]</texture><aspectratio>scale</aspectratio></control>
+          <control type="gradient"><left>0</left><top>0</top><width>1500</width><height>1080</height><direction>right</direction><from>papermost</from><to>paperclear</to></control>
+          <control type="gradient"><left>0</left><top>540</top><width>1920</width><height>540</height><direction>down</direction><from>paperclear</from><to>paper</to></control>
+          <control type="label"><left>120</left><top>92</top><width>900</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>Film Nerd</label><uppercase>true</uppercase></control>
+          <control type="grouplist"><left>120</left><top>300</top><width>1240</width><height>640</height><orientation>vertical</orientation><aligny>bottom</aligny><itemgap>22</itemgap><control type="label"><width>1240</width><height>34</height><font>label</font><textcolor>soft</textcolor><label>$INFO[ListItem.Label2]</label><visible>!String.IsEmpty(ListItem.Label2)</visible></control><control type="textbox"><width>1240</width><font>cover</font><textcolor>ink</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[ListItem.Title]</label></control><control type="textbox"><width>1000</width><font>deck</font><textcolor>ink</textcolor><maxlines>6</maxlines><linespacing>0</linespacing><label>$INFO[ListItem.Plot]</label><visible>!String.IsEmpty(ListItem.Plot)</visible></control><control type="textbox"><width>1000</width><font>caption</font><textcolor>soft</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(status)]</label><visible>!String.IsEmpty(Addon.Info(status))</visible></control></control>
+        </control>
+        <control type="group"><width>1920</width><height>1080</height><visible>String.IsEqual(ListItem.Badge,text)</visible>
+          <control type="label"><left>120</left><top>92</top><width>1500</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>$INFO[ListItem.Label2]</label><uppercase>true</uppercase><visible>!String.IsEmpty(ListItem.Label2)</visible></control>
+          <control type="label"><left>120</left><top>130</top><width>1680</width><height>96</height><font>title</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[ListItem.Title]</label></control>
+          <control type="image"><left>120</left><top>246</top><width>72</width><height>3</height><color>accent</color></control>
+          <control type="textbox"><left>120</left><top>290</top><width>1680</width><height>710</height><font>text</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[ListItem.Plot]</label></control>
+        </control>
+        <control type="group"><width>1920</width><height>1080</height><visible>String.IsEqual(ListItem.Badge,facts)</visible>
+          <control type="label"><left>120</left><top>130</top><width>1680</width><height>96</height><font>title</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[ListItem.Title]</label></control>
+          <control type="image"><left>120</left><top>246</top><width>72</width><height>3</height><color>accent</color></control>
+          <control type="group"><left>120</left><top>320</top><width>396</width><height>300</height><visible>!String.IsEmpty(Addon.Info(fact0))</visible><control type="image"><left>0</left><top>0</top><width>396</width><height>1</height><color>line</color></control><control type="label"><left>0</left><top>22</top><width>396</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(fact0)]</label><uppercase>true</uppercase></control><control type="textbox"><left>0</left><top>66</top><width>396</width><height>220</height><font>deck</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[Addon.Info(value0)]</label><maxlines>4</maxlines></control></control>
+          <control type="group"><left>548</left><top>320</top><width>396</width><height>300</height><visible>!String.IsEmpty(Addon.Info(fact1))</visible><control type="image"><left>0</left><top>0</top><width>396</width><height>1</height><color>line</color></control><control type="label"><left>0</left><top>22</top><width>396</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(fact1)]</label><uppercase>true</uppercase></control><control type="textbox"><left>0</left><top>66</top><width>396</width><height>220</height><font>deck</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[Addon.Info(value1)]</label><maxlines>4</maxlines></control></control>
+          <control type="group"><left>976</left><top>320</top><width>396</width><height>300</height><visible>!String.IsEmpty(Addon.Info(fact2))</visible><control type="image"><left>0</left><top>0</top><width>396</width><height>1</height><color>line</color></control><control type="label"><left>0</left><top>22</top><width>396</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(fact2)]</label><uppercase>true</uppercase></control><control type="textbox"><left>0</left><top>66</top><width>396</width><height>220</height><font>deck</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[Addon.Info(value2)]</label><maxlines>4</maxlines></control></control>
+          <control type="group"><left>1404</left><top>320</top><width>396</width><height>300</height><visible>!String.IsEmpty(Addon.Info(fact3))</visible><control type="image"><left>0</left><top>0</top><width>396</width><height>1</height><color>line</color></control><control type="label"><left>0</left><top>22</top><width>396</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(fact3)]</label><uppercase>true</uppercase></control><control type="textbox"><left>0</left><top>66</top><width>396</width><height>220</height><font>deck</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[Addon.Info(value3)]</label><maxlines>4</maxlines></control></control>
+          <control type="group"><left>120</left><top>650</top><width>396</width><height>300</height><visible>!String.IsEmpty(Addon.Info(fact4))</visible><control type="image"><left>0</left><top>0</top><width>396</width><height>1</height><color>line</color></control><control type="label"><left>0</left><top>22</top><width>396</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(fact4)]</label><uppercase>true</uppercase></control><control type="textbox"><left>0</left><top>66</top><width>396</width><height>220</height><font>deck</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[Addon.Info(value4)]</label><maxlines>4</maxlines></control></control>
+          <control type="group"><left>548</left><top>650</top><width>396</width><height>300</height><visible>!String.IsEmpty(Addon.Info(fact5))</visible><control type="image"><left>0</left><top>0</top><width>396</width><height>1</height><color>line</color></control><control type="label"><left>0</left><top>22</top><width>396</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(fact5)]</label><uppercase>true</uppercase></control><control type="textbox"><left>0</left><top>66</top><width>396</width><height>220</height><font>deck</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[Addon.Info(value5)]</label><maxlines>4</maxlines></control></control>
+          <control type="group"><left>976</left><top>650</top><width>396</width><height>300</height><visible>!String.IsEmpty(Addon.Info(fact6))</visible><control type="image"><left>0</left><top>0</top><width>396</width><height>1</height><color>line</color></control><control type="label"><left>0</left><top>22</top><width>396</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(fact6)]</label><uppercase>true</uppercase></control><control type="textbox"><left>0</left><top>66</top><width>396</width><height>220</height><font>deck</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[Addon.Info(value6)]</label><maxlines>4</maxlines></control></control>
+          <control type="group"><left>1404</left><top>650</top><width>396</width><height>300</height><visible>!String.IsEmpty(Addon.Info(fact7))</visible><control type="image"><left>0</left><top>0</top><width>396</width><height>1</height><color>line</color></control><control type="label"><left>0</left><top>22</top><width>396</width><height>34</height><font>label</font><textcolor>accent</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(fact7)]</label><uppercase>true</uppercase></control><control type="textbox"><left>0</left><top>66</top><width>396</width><height>220</height><font>deck</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[Addon.Info(value7)]</label><maxlines>4</maxlines></control></control>
+        </control>
+        <control type="group"><width>1920</width><height>1080</height><visible>String.IsEqual(ListItem.Badge,people)</visible>
+          <control type="label"><left>120</left><top>130</top><width>1300</width><height>96</height><font>title</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[ListItem.Title]</label></control>
+          <control type="image"><left>120</left><top>246</top><width>72</width><height>3</height><color>accent</color></control>
+          <control type="group"><left>120</left><top>310</top><width>308</width><height>620</height><visible>!String.IsEmpty(Addon.Info(name0))</visible><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>nobody.jpg</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="label"><left>0</left><top>0</top><width>308</width><height>410</height><align>center</align><aligny>center</aligny><font>initials</font><textcolor>initials</textcolor><label>$INFO[Addon.Info(letters0)]</label></control><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>$INFO[Addon.Info(face0)]</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="grouplist"><left>0</left><top>428</top><width>308</width><height>190</height><orientation>vertical</orientation><itemgap>4</itemgap><control type="textbox"><width>308</width><font>name</font><textcolor>ink</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(name0)]</label></control><control type="textbox"><width>308</width><font>caption</font><textcolor>soft</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(role0)]</label></control></control></control>
+          <control type="group"><left>463</left><top>310</top><width>308</width><height>620</height><visible>!String.IsEmpty(Addon.Info(name1))</visible><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>nobody.jpg</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="label"><left>0</left><top>0</top><width>308</width><height>410</height><align>center</align><aligny>center</aligny><font>initials</font><textcolor>initials</textcolor><label>$INFO[Addon.Info(letters1)]</label></control><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>$INFO[Addon.Info(face1)]</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="grouplist"><left>0</left><top>428</top><width>308</width><height>190</height><orientation>vertical</orientation><itemgap>4</itemgap><control type="textbox"><width>308</width><font>name</font><textcolor>ink</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(name1)]</label></control><control type="textbox"><width>308</width><font>caption</font><textcolor>soft</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(role1)]</label></control></control></control>
+          <control type="group"><left>806</left><top>310</top><width>308</width><height>620</height><visible>!String.IsEmpty(Addon.Info(name2))</visible><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>nobody.jpg</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="label"><left>0</left><top>0</top><width>308</width><height>410</height><align>center</align><aligny>center</aligny><font>initials</font><textcolor>initials</textcolor><label>$INFO[Addon.Info(letters2)]</label></control><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>$INFO[Addon.Info(face2)]</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="grouplist"><left>0</left><top>428</top><width>308</width><height>190</height><orientation>vertical</orientation><itemgap>4</itemgap><control type="textbox"><width>308</width><font>name</font><textcolor>ink</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(name2)]</label></control><control type="textbox"><width>308</width><font>caption</font><textcolor>soft</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(role2)]</label></control></control></control>
+          <control type="group"><left>1149</left><top>310</top><width>308</width><height>620</height><visible>!String.IsEmpty(Addon.Info(name3))</visible><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>nobody.jpg</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="label"><left>0</left><top>0</top><width>308</width><height>410</height><align>center</align><aligny>center</aligny><font>initials</font><textcolor>initials</textcolor><label>$INFO[Addon.Info(letters3)]</label></control><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>$INFO[Addon.Info(face3)]</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="grouplist"><left>0</left><top>428</top><width>308</width><height>190</height><orientation>vertical</orientation><itemgap>4</itemgap><control type="textbox"><width>308</width><font>name</font><textcolor>ink</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(name3)]</label></control><control type="textbox"><width>308</width><font>caption</font><textcolor>soft</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(role3)]</label></control></control></control>
+          <control type="group"><left>1492</left><top>310</top><width>308</width><height>620</height><visible>!String.IsEmpty(Addon.Info(name4))</visible><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>nobody.jpg</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="label"><left>0</left><top>0</top><width>308</width><height>410</height><align>center</align><aligny>center</aligny><font>initials</font><textcolor>initials</textcolor><label>$INFO[Addon.Info(letters4)]</label></control><control type="image"><left>0</left><top>0</top><width>308</width><height>410</height><texture>$INFO[Addon.Info(face4)]</texture><aspectratio>scale</aspectratio><radius>4</radius></control><control type="grouplist"><left>0</left><top>428</top><width>308</width><height>190</height><orientation>vertical</orientation><itemgap>4</itemgap><control type="textbox"><width>308</width><font>name</font><textcolor>ink</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(name4)]</label></control><control type="textbox"><width>308</width><font>caption</font><textcolor>soft</textcolor><maxlines>2</maxlines><linespacing>0</linespacing><label>$INFO[Addon.Info(role4)]</label></control></control></control>
+          <control type="label"><left>1200</left><top>160</top><width>600</width><height>40</height><align>right</align><aligny>center</aligny><font>caption</font><textcolor>soft</textcolor><label>Press OK to see what else they made</label></control>
+        </control>
+        <control type="group"><width>1920</width><height>1080</height><visible>String.IsEqual(ListItem.Badge,end)</visible>
+          <control type="label"><left>120</left><top>130</top><width>1680</width><height>96</height><font>title</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[ListItem.Title]</label></control>
+          <control type="image"><left>120</left><top>246</top><width>72</width><height>3</height><color>accent</color></control>
+          <control type="textbox"><left>120</left><top>290</top><width>1400</width><height>600</height><font>bio</font><textcolor>ink</textcolor><linespacing>0</linespacing><label>$INFO[ListItem.Plot]</label></control>
+        </control>
+        <control type="group"><width>1920</width><height>1080</height><visible>String.IsEqual(ListItem.Badge,releases)</visible>
+          <control type="label"><left>120</left><top>130</top><width>1680</width><height>96</height><font>title</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[ListItem.Title]</label></control>
+          <control type="image"><left>120</left><top>246</top><width>72</width><height>3</height><color>accent</color></control>
+          <control type="group"><left>120</left><top>300</top><width>1680</width><height>78</height><visible>!String.IsEmpty(Addon.Info(what0))</visible><control type="label"><left>0</left><top>0</top><width>720</width><height>76</height><font>deck</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(what0)]</label></control><control type="label"><left>740</left><top>0</top><width>560</width><height>76</height><font>caption</font><textcolor>soft</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(where0)]</label></control><control type="label"><left>1300</left><top>0</top><width>380</width><height>76</height><align>right</align><aligny>center</aligny><font>name</font><textcolor>accent</textcolor><label>$INFO[Addon.Info(when0)]</label></control><control type="image"><left>0</left><top>77</top><width>1680</width><height>1</height><color>line</color></control></control>
+          <control type="group"><left>120</left><top>378</top><width>1680</width><height>78</height><visible>!String.IsEmpty(Addon.Info(what1))</visible><control type="label"><left>0</left><top>0</top><width>720</width><height>76</height><font>deck</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(what1)]</label></control><control type="label"><left>740</left><top>0</top><width>560</width><height>76</height><font>caption</font><textcolor>soft</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(where1)]</label></control><control type="label"><left>1300</left><top>0</top><width>380</width><height>76</height><align>right</align><aligny>center</aligny><font>name</font><textcolor>accent</textcolor><label>$INFO[Addon.Info(when1)]</label></control><control type="image"><left>0</left><top>77</top><width>1680</width><height>1</height><color>line</color></control></control>
+          <control type="group"><left>120</left><top>456</top><width>1680</width><height>78</height><visible>!String.IsEmpty(Addon.Info(what2))</visible><control type="label"><left>0</left><top>0</top><width>720</width><height>76</height><font>deck</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(what2)]</label></control><control type="label"><left>740</left><top>0</top><width>560</width><height>76</height><font>caption</font><textcolor>soft</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(where2)]</label></control><control type="label"><left>1300</left><top>0</top><width>380</width><height>76</height><align>right</align><aligny>center</aligny><font>name</font><textcolor>accent</textcolor><label>$INFO[Addon.Info(when2)]</label></control><control type="image"><left>0</left><top>77</top><width>1680</width><height>1</height><color>line</color></control></control>
+          <control type="group"><left>120</left><top>534</top><width>1680</width><height>78</height><visible>!String.IsEmpty(Addon.Info(what3))</visible><control type="label"><left>0</left><top>0</top><width>720</width><height>76</height><font>deck</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(what3)]</label></control><control type="label"><left>740</left><top>0</top><width>560</width><height>76</height><font>caption</font><textcolor>soft</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(where3)]</label></control><control type="label"><left>1300</left><top>0</top><width>380</width><height>76</height><align>right</align><aligny>center</aligny><font>name</font><textcolor>accent</textcolor><label>$INFO[Addon.Info(when3)]</label></control><control type="image"><left>0</left><top>77</top><width>1680</width><height>1</height><color>line</color></control></control>
+          <control type="group"><left>120</left><top>612</top><width>1680</width><height>78</height><visible>!String.IsEmpty(Addon.Info(what4))</visible><control type="label"><left>0</left><top>0</top><width>720</width><height>76</height><font>deck</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(what4)]</label></control><control type="label"><left>740</left><top>0</top><width>560</width><height>76</height><font>caption</font><textcolor>soft</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(where4)]</label></control><control type="label"><left>1300</left><top>0</top><width>380</width><height>76</height><align>right</align><aligny>center</aligny><font>name</font><textcolor>accent</textcolor><label>$INFO[Addon.Info(when4)]</label></control><control type="image"><left>0</left><top>77</top><width>1680</width><height>1</height><color>line</color></control></control>
+          <control type="group"><left>120</left><top>690</top><width>1680</width><height>78</height><visible>!String.IsEmpty(Addon.Info(what5))</visible><control type="label"><left>0</left><top>0</top><width>720</width><height>76</height><font>deck</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(what5)]</label></control><control type="label"><left>740</left><top>0</top><width>560</width><height>76</height><font>caption</font><textcolor>soft</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(where5)]</label></control><control type="label"><left>1300</left><top>0</top><width>380</width><height>76</height><align>right</align><aligny>center</aligny><font>name</font><textcolor>accent</textcolor><label>$INFO[Addon.Info(when5)]</label></control><control type="image"><left>0</left><top>77</top><width>1680</width><height>1</height><color>line</color></control></control>
+          <control type="group"><left>120</left><top>768</top><width>1680</width><height>78</height><visible>!String.IsEmpty(Addon.Info(what6))</visible><control type="label"><left>0</left><top>0</top><width>720</width><height>76</height><font>deck</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(what6)]</label></control><control type="label"><left>740</left><top>0</top><width>560</width><height>76</height><font>caption</font><textcolor>soft</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(where6)]</label></control><control type="label"><left>1300</left><top>0</top><width>380</width><height>76</height><align>right</align><aligny>center</aligny><font>name</font><textcolor>accent</textcolor><label>$INFO[Addon.Info(when6)]</label></control><control type="image"><left>0</left><top>77</top><width>1680</width><height>1</height><color>line</color></control></control>
+          <control type="group"><left>120</left><top>846</top><width>1680</width><height>78</height><visible>!String.IsEmpty(Addon.Info(what7))</visible><control type="label"><left>0</left><top>0</top><width>720</width><height>76</height><font>deck</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(what7)]</label></control><control type="label"><left>740</left><top>0</top><width>560</width><height>76</height><font>caption</font><textcolor>soft</textcolor><aligny>center</aligny><label>$INFO[Addon.Info(where7)]</label></control><control type="label"><left>1300</left><top>0</top><width>380</width><height>76</height><align>right</align><aligny>center</aligny><font>name</font><textcolor>accent</textcolor><label>$INFO[Addon.Info(when7)]</label></control><control type="image"><left>0</left><top>77</top><width>1680</width><height>1</height><color>line</color></control></control>
+          <control type="label"><left>120</left><top>940</top><width>1680</width><height>34</height><font>caption</font><textcolor>soft</textcolor><aligny>center</aligny><label>Not every format gets listed, so one that isn't here may still exist.</label></control>
+        </control>
+        <control type="group"><width>1920</width><height>1080</height><visible>String.IsEqual(ListItem.Badge,contents)</visible>
+          <control type="label"><left>120</left><top>130</top><width>1680</width><height>96</height><font>title</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[ListItem.Title]</label></control>
+          <control type="image"><left>120</left><top>246</top><width>72</width><height>3</height><color>accent</color></control>
+        </control>
+      </itemlayout>
+    </control>
+    <!-- The contents, over page 2. Choosing a line jumps to its page. -->
+    <control type="list" id="42">
+      <left>96</left>
+      <top>286</top>
+      <width>1728</width>
+      <height>700</height>
+      <orientation>vertical</orientation>
+      <content>Addon(contents)</content>
+      <itemgap>0</itemgap>
+      <scrolltime>200</scrolltime>
+      <visible>Integer.IsEqual(Container(41).CurrentItem,2)</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="350"/>
+      <animation type="Hidden" effect="fade" start="0" end="0" time="1"/>
+      <onup>SetFocus(41)</onup>
+      <ondown>noop</ondown>
+      <onleft>Control.Move(41,-1)</onleft>
+      <onleft>SetFocus(41)</onleft>
+      <onright>Control.Move(41,1)</onright>
+      <onright>SetFocus(41)</onright>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,3)">Control.Move(41,1)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,4)">Control.Move(41,2)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,5)">Control.Move(41,3)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,6)">Control.Move(41,4)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,7)">Control.Move(41,5)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,8)">Control.Move(41,6)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,9)">Control.Move(41,7)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,10)">Control.Move(41,8)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,11)">Control.Move(41,9)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,12)">Control.Move(41,10)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,13)">Control.Move(41,11)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,14)">Control.Move(41,12)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,15)">Control.Move(41,13)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,16)">Control.Move(41,14)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,17)">Control.Move(41,15)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,18)">Control.Move(41,16)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,19)">Control.Move(41,17)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,20)">Control.Move(41,18)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,21)">Control.Move(41,19)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,22)">Control.Move(41,20)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,23)">Control.Move(41,21)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,24)">Control.Move(41,22)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,25)">Control.Move(41,23)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,26)">Control.Move(41,24)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,27)">Control.Move(41,25)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,28)">Control.Move(41,26)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,29)">Control.Move(41,27)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,30)">Control.Move(41,28)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,31)">Control.Move(41,29)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,32)">Control.Move(41,30)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,33)">Control.Move(41,31)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,34)">Control.Move(41,32)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,35)">Control.Move(41,33)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,36)">Control.Move(41,34)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,37)">Control.Move(41,35)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,38)">Control.Move(41,36)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,39)">Control.Move(41,37)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,40)">Control.Move(41,38)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,41)">Control.Move(41,39)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,42)">Control.Move(41,40)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,43)">Control.Move(41,41)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,44)">Control.Move(41,42)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,45)">Control.Move(41,43)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,46)">Control.Move(41,44)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,47)">Control.Move(41,45)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,48)">Control.Move(41,46)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,49)">Control.Move(41,47)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,50)">Control.Move(41,48)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,51)">Control.Move(41,49)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,52)">Control.Move(41,50)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,53)">Control.Move(41,51)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,54)">Control.Move(41,52)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,55)">Control.Move(41,53)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,56)">Control.Move(41,54)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,57)">Control.Move(41,55)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,58)">Control.Move(41,56)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,59)">Control.Move(41,57)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,60)">Control.Move(41,58)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,61)">Control.Move(41,59)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,62)">Control.Move(41,60)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,63)">Control.Move(41,61)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,64)">Control.Move(41,62)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,65)">Control.Move(41,63)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,66)">Control.Move(41,64)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,67)">Control.Move(41,65)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,68)">Control.Move(41,66)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,69)">Control.Move(41,67)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,70)">Control.Move(41,68)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,71)">Control.Move(41,69)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,72)">Control.Move(41,70)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,73)">Control.Move(41,71)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,74)">Control.Move(41,72)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,75)">Control.Move(41,73)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,76)">Control.Move(41,74)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,77)">Control.Move(41,75)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,78)">Control.Move(41,76)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,79)">Control.Move(41,77)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,80)">Control.Move(41,78)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,81)">Control.Move(41,79)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,82)">Control.Move(41,80)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,83)">Control.Move(41,81)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,84)">Control.Move(41,82)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,85)">Control.Move(41,83)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,86)">Control.Move(41,84)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,87)">Control.Move(41,85)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,88)">Control.Move(41,86)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,89)">Control.Move(41,87)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,90)">Control.Move(41,88)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,91)">Control.Move(41,89)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,92)">Control.Move(41,90)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,93)">Control.Move(41,91)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,94)">Control.Move(41,92)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,95)">Control.Move(41,93)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,96)">Control.Move(41,94)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,97)">Control.Move(41,95)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,98)">Control.Move(41,96)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,99)">Control.Move(41,97)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,100)">Control.Move(41,98)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,101)">Control.Move(41,99)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,102)">Control.Move(41,100)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,103)">Control.Move(41,101)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,104)">Control.Move(41,102)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,105)">Control.Move(41,103)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,106)">Control.Move(41,104)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,107)">Control.Move(41,105)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,108)">Control.Move(41,106)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,109)">Control.Move(41,107)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,110)">Control.Move(41,108)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,111)">Control.Move(41,109)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,112)">Control.Move(41,110)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,113)">Control.Move(41,111)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,114)">Control.Move(41,112)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,115)">Control.Move(41,113)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,116)">Control.Move(41,114)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,117)">Control.Move(41,115)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,118)">Control.Move(41,116)</onclick>
+      <onclick condition="String.IsEqual(Container(42).ListItem.Meta,119)">Control.Move(41,117)</onclick>
+      <onclick>SetFocus(41)</onclick>
+      <itemlayout width="1728" height="70">
+        <control type="image"><left>0</left><top>1</top><width>1728</width><height>68</height><color>chosen</color><radius>10</radius><visible>ListItem.HasFocus</visible></control>
+        <control type="label"><left>24</left><top>0</top><width>1000</width><height>70</height><font>deck</font><textcolor>ink</textcolor><aligny>center</aligny><label>$INFO[ListItem.Title]</label></control>
+        <control type="label"><left>1040</left><top>0</top><width>520</width><height>70</height><align>right</align><aligny>center</aligny><font>caption</font><textcolor>soft</textcolor><label>$INFO[ListItem.Label2]</label></control>
+        <control type="label"><left>1584</left><top>0</top><width>120</width><height>70</height><align>right</align><aligny>center</aligny><font>name</font><textcolor>accent</textcolor><label>$INFO[ListItem.Meta]</label></control>
+        <control type="image"><left>24</left><top>69</top><width>1680</width><height>1</height><color>line</color><visible>!ListItem.HasFocus</visible></control>
+      </itemlayout>
+    </control>
+    <!-- The page number, and how far through you are -->
+    <control type="group">
+      <width>1920</width>
+      <height>1080</height>
+      <visible>Integer.IsGreater(Container(41).NumItems,1)</visible>
+      <control type="label"><left>120</left><top>1008</top><width>700</width><height>34</height><font>label</font><textcolor>soft</textcolor><aligny>center</aligny><label>$INFO[Container(41).CurrentItem]  /  $INFO[Container(41).NumItems]</label></control>
+      <control type="label"><left>1200</left><top>1008</top><width>600</width><height>34</height><align>right</align><aligny>center</aligny><font>caption</font><textcolor>soft</textcolor><label>Press OK for the contents</label><visible>Integer.IsGreater(Container(42).NumItems,0) + !Integer.IsEqual(Container(41).CurrentItem,2) + !String.IsEqual(Container(41).ListItem.Badge,people)</visible></control>
+      <control type="label"><left>1200</left><top>1008</top><width>600</width><height>34</height><align>right</align><aligny>center</aligny><font>caption</font><textcolor>soft</textcolor><label>Press OK to choose</label><visible>Integer.IsEqual(Container(41).CurrentItem,2) + !Control.HasFocus(42)</visible></control>
+    </control>
+  </controls>
+</window>

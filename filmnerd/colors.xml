@@ -1,0 +1,18 @@
+<colors>
+  <color name="none">00000000</color>
+  <color name="ink">FFF4EDE1</color>
+  <color name="soft">B8F4EDE1</color>
+  <color name="faint">70F4EDE1</color>
+  <color name="accent">FFE0A84A</color>
+  <color name="paper">FF14120F</color>
+  <color name="paperclear">0014120F</color>
+  <color name="papermost">EB14120F</color>
+  <color name="paperhalf">A014120F</color>
+  <color name="plate">FF26221C</color>
+  <color name="line">40F4EDE1</color>
+  <color name="glow">D9F4EDE1</color>
+  <color name="dimart">30FFFFFF</color>
+  <color name="initials">D9F0C98A</color>
+  <color name="behindphoto">59FFFFFF</color>
+  <color name="chosen">26F4EDE1</color>
+</colors>

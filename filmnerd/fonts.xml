@@ -1,0 +1,11 @@
+<fonts>
+  <font name="cover" size="120" weight="bold"/>
+  <font name="title" size="62" weight="bold"/>
+  <font name="name" size="30" weight="bold"/>
+  <font name="deck" size="36" weight="regular"/>
+  <font name="text" size="38" weight="regular"/>
+  <font name="caption" size="25" weight="regular"/>
+  <font name="label" size="22" weight="bold"/>
+  <font name="bio" size="32" weight="regular"/>
+  <font name="initials" size="124" weight="bold"/>
+</fonts>
