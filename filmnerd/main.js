@@ -1,5 +1,5 @@
-// Film Nerd 1.1: how a film was made, who made it and how it came out. The words are Wikipedia's, the facts are Wikidata's and the pictures are your own server's.
-const AGENT = "FilmNerd/1.1 (Realfin add-on; https://github.com/DanaramaPyjama/film-nerd)";
+// Film Nerd 1.2: how a film was made, who made it and how it came out. The words are Wikipedia's, the facts are Wikidata's and the pictures are your own server's.
+const AGENT = "FilmNerd/1.2 (Realfin add-on; https://github.com/DanaramaPyjama/film-nerd)";
 const why = (x) => String((x && x.message) || x || "no reason given").slice(0, 300);
 const clean = (x) => String(x === undefined || x === null ? "" : x).trim();
 const guid = (x) => { const m = clean(x).match(/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/i); return m ? m[0] : clean(x); };
@@ -40,7 +40,7 @@ const WANTED = /^(production|development|pre-production|background|writing|casti
 const SKIPPED = /box office|home media|home video|critical|reception|accolade|award|marketing|merchandis|track list|charts|certification|personnel|release|cast$|sequel|prequel|remake|video game|franchise|in other media|further|references/i;
 const plainHead = (t) => clean(t).replace(/<[^>]*>/g, "").replace(/'{2,}/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 function storiesIn(text) {
-  const out = [], disc = { kicker: "On disc and digital", title: "Home release", heads: [], paras: [] }, all = []; let top = "", keep = false, now = null, lead = [], home = false;
+  const out = [], disc = { kicker: "On disc and digital", title: "Home release", heads: [], paras: [] }, all = [], plot = []; let top = "", keep = false, now = null, lead = [], home = false;
   let started = false;
   for (const raw of text.split("\n")) {
     const line = raw.replace(/\s+/g, " ").trim(), h = line.match(/^(={2,6}) ?(.*?) ?\1$/);
@@ -54,10 +54,11 @@ function storiesIn(text) {
     }
     const para = line.replace(/\(\s*(?:[;,]\s*)+/g, "(").replace(/\s*\(\s*\)/g, "").replace(/\s+([,.;:])/g, "$1").replace(/\s{2,}/g, " ");
     if (!started) { if (para) lead.push(para); continue; }
+    if (/^(plot|synopsis|premise|story)/i.test(top || "")) plot.push(para);
     if (para.length > 60 && !/^(plot|synopsis|cast|references|notes|further|external|see also)/i.test(top || "")) { all.push(para); if (home && /[.!?]["'\u201d\u2019)]?$/.test(para)) disc.paras.push(para); }
     if (now && para.length > 60 && /[.!?]["'\u201d\u2019)]?$/.test(para)) now.paras.push(para);      // lists and tables come out as scraps, so they go
   }
-  return { lead, stories: out.filter((s) => s.paras.join("").length > 240), disc, restored: restorations(all, disc.paras.join(" ")) };
+  return { lead, about: lead.concat(plot).join(" "), stories: out.filter((s) => s.paras.join("").length > 240), disc, restored: restorations(all, disc.paras.join(" ")) };
 }
 // Sentences about a restoration, a new scan or a remaster, unless they're in the home release section already
 const RESTORED = /\b[2468]K\b[^.]*\b(scan|restor|remaster|transfer|master)|\b(scan|restor|remaster|transfer)[a-z]*\b[^.]*\b[2468]K\b|original (camera )?negative|\b(restored|restoration)\b[^.]*\b(negative|print|footage|digital|film|version|cut)|\b(film|picture|digitally|version|cut)\b[^.]*\bremaster/i;
@@ -87,11 +88,13 @@ function money(list) {
   const n = best.n, short = (x) => String(Math.round(x * 10) / 10);
   return best.s + (n >= 1e9 ? short(n / 1e9) + " billion" : n >= 1e6 ? short(n / 1e6) + " million" : String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ","));
 }
-function factsOf(e, names) {
+// "about" is the article's introduction and plot. Wikidata sometimes says a film is set where it was shot, so a setting has to be mentioned there.
+function factsOf(e, names, about) {
+  const told = plainHead(about), setIn = items(e, "P840").map((q) => (names[q] || {}).name).filter((n) => n && (!told || (" " + told + " ").includes(" " + plainHead(n) + " "))).slice(0, 2).join("\n");
   const list = (p, most) => { const all = items(e, p).map((q) => (names[q] || {}).name).filter(Boolean); return all.slice(0, most).join("\n") + (all.length > most ? "\nand " + (all.length - most) + " more" : ""); };
   const shape = Array.from(new Set(claims(e, "P2061").map((v) => typeof v === "string" ? v : v && v.id ? (names[v.id] || {}).name : v && v.amount ? String(Number(v.amount)) + ":1" : ""))).filter(Boolean).slice(0, 2).join("\n");
   const won = items(e, "P166").map((q) => (names[q] || {}).name).filter(Boolean).sort((a, b) => (/^Academy/.test(b) ? 1 : 0) - (/^Academy/.test(a) ? 1 : 0));
-  const facts = [["Shot with", list("P4082", 2)], ["Picture shape", shape], ["Colour", items(e, "P462").includes("Q838368") ? "Black and white" : ""], ["Filmed in", list("P915", 3)], ["Set in", [list("P840", 2), list("P2408", 1)].filter(Boolean).join("\n")], ["Based on", list("P144", 2)],
+  const facts = [["Shot with", list("P4082", 2)], ["Picture shape", shape], ["Colour", items(e, "P462").includes("Q838368") ? "Black and white" : ""], ["Filmed in", list("P915", 3)], ["Set in", [setIn, list("P2408", 1)].filter(Boolean).join("\n")], ["Based on", list("P144", 2)],
     ["Cost to make", money(claims(e, "P2130"))], ["Box office", money(claims(e, "P2142"))], [won.length === 1 ? "Award won" : "Awards won", won.length ? (won.length > 2 ? won[0] + "\nand " + (won.length - 1) + " more" : won.join("\n")) : ""], ["Inspired by", list("P941", 2) || list("P737", 2)], ["Languages", items(e, "P364").length > 1 ? list("P364", 3) : ""], ["Made by", list("P272", 3)]];
   return facts.filter((f) => f[1]).slice(0, 8);
 }
@@ -162,11 +165,11 @@ async function make(it) {
     article ? wikipedia({ action: "query", titles: article, prop: "extracts", explaintext: 1, exsectionformat: "wiki" }) : null,
     Promise.race([releases(idOf(it, "tmdb") || clean(claims(e, "P4947")[0])), new Promise((r) => setTimeout(() => r([]), 6000))]).catch((x) => { note(why(x)); if (/key/.test(why(x))) app.toast(why(x) + "."); return []; }),
   ]);
-  const text = clean(words && words.query && words.query.pages && words.query.pages[0] && words.query.pages[0].extract), { lead, stories, disc, restored } = storiesIn(text);
+  const text = clean(words && words.query && words.query.pages && words.query.pages[0] && words.query.pages[0].extract), { lead, about, stories, disc, restored } = storiesIn(text);
   const own = {}; (it.People || []).forEach((x) => { if (x && x.Id && x.PrimaryImageTag && !own[plainHead(x.Name)]) own[plainHead(x.Name)] = picture({ Id: x.Id, ImageTags: { Primary: x.PrimaryImageTag } }, "Primary"); });
   const known = {}; (it.People || []).forEach((x) => { if (x && x.Id) known[plainHead(x.Name)] = known[plainHead(x.Name)] || x.Id; });
   const who = Object.values(crew).map((c) => { const n = names[c.q] || {}; return { id: c.q, title: n.name, label2: c.roles.join(", "), thumb: own[plainHead(n.name)], page: n.page, meta: initials(n.name), here: known[plainHead(n.name)] }; }).filter((x) => x.title);
-  const facts = factsOf(e, names), out = [cover(it, art, lead)];
+  const facts = factsOf(e, names, about), out = [cover(it, art, lead)];
   if (facts.length > 2) out.push(page({ title: "At a glance", badge: "facts", fanart: art }));
   if (who.length) out.push(page({ title: "The people behind it", badge: "people", fanart: art }));
   if (dates.length) out.push(page({ title: "On disc and digital", badge: "releases", fanart: art }));
