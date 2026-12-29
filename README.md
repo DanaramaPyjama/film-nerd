@@ -7,6 +7,9 @@ By DanaramaPyjama. Not made by Wikipedia, Wikidata or TMDB.
 ![The first page for Blade Runner: its artwork, the title and a short introduction](images/cover.jpg)
 *The first page*
 
+![The contents for Blade Runner, from At a glance and the people behind it to casting, design and music](images/contents.jpg)
+*The contents*
+
 ![Eight facts about the film, including where it was made, what it cost and the awards it won](images/glance.jpg)
 *At a glance*
 
