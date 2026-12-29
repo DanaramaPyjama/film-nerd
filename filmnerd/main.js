@@ -1,5 +1,5 @@
-// Film Nerd 1.2: how a film was made, who made it and how it came out. The words are Wikipedia's, the facts are Wikidata's and the pictures are your own server's.
-const AGENT = "FilmNerd/1.2 (Realfin add-on; https://github.com/DanaramaPyjama/film-nerd)";
+// Film Nerd 1.5: how a film was made, who made it and how it came out. The words are Wikipedia's, the facts are Wikidata's and the pictures are your own server's.
+const AGENT = "FilmNerd/1.5 (Realfin add-on; https://github.com/DanaramaPyjama/film-nerd)";
 const why = (x) => String((x && x.message) || x || "no reason given").slice(0, 300);
 const clean = (x) => String(x === undefined || x === null ? "" : x).trim();
 const guid = (x) => { const m = clean(x).match(/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/i); return m ? m[0] : clean(x); };
@@ -221,7 +221,7 @@ async function biographies(titles) {                         // { article: first
 // Every film each of them worked on behind the camera, in one question
 async function credits(ids) {                                // { person: [{ id, tmdb, title, label2 }] }, newest first
   const out = {}; ids.forEach((q) => { out[q] = []; }); if (!ids.length) return out;
-  const rows = await sparql("SELECT ?who ?f ?name (SAMPLE(?i) AS ?imdb) (SAMPLE(?t) AS ?tmdb) (MIN(YEAR(?d)) AS ?year) WHERE { VALUES ?who { " + ids.map((q) => "wd:" + q).join(" ") + " } VALUES ?p { " + CREW.map((x) => "wdt:" + x[0]).join(" ") + " } ?f ?p ?who; wdt:P345 ?i; rdfs:label ?name. FILTER(LANG(?name) = \"en\") ?f wdt:P31/wdt:P279* wd:Q11424. OPTIONAL { ?f wdt:P577 ?d } OPTIONAL { ?f wdt:P4947 ?t } } GROUP BY ?who ?f ?name LIMIT 3000");
+  const rows = await sparql("SELECT ?who ?f ?name (SAMPLE(?i) AS ?imdb) (SAMPLE(?t) AS ?tmdb) (MIN(YEAR(?d)) AS ?year) WHERE { VALUES ?who { " + ids.map((q) => "wd:" + q).join(" ") + " } VALUES ?p { " + CREW.map((x) => "wdt:" + x[0]).join(" ") + " } ?f ?p ?who; wdt:P345 ?i; rdfs:label ?name. FILTER(LANG(?name) IN (\"en\", \"mul\")) ?f wdt:P31/wdt:P279* wd:Q11424. OPTIONAL { ?f wdt:P577 ?d } OPTIONAL { ?f wdt:P4947 ?t } } GROUP BY ?who ?f ?name LIMIT 6000");
   const val = (r, k) => clean(r[k] && r[k].value), year = (f) => Number(f.label2) || 0;
   rows.forEach((r) => { const l = out[val(r, "who").split("/").pop()], f = { id: val(r, "imdb"), tmdb: val(r, "tmdb"), title: val(r, "name"), label2: val(r, "year") }; if (l && f.id && f.title && !l.some((x) => x.id === f.id)) l.push(f); });
   Object.values(out).forEach((l) => l.sort((a, b) => year(b) - year(a) || a.title.localeCompare(b.title)));
@@ -261,9 +261,9 @@ const file = (into, it, v) => { const i = idOf(it, "imdb"), t = idOf(it, "tmdb")
 const filed = (from, f) => from && (from[f.id] || (f.tmdb && from["t" + f.tmdb]) || from[byName(f.title, f.label2)]);
 const listed = (got) => (Array.isArray(got) ? got : (got && got.Items) || []);
 async function walk() {
-  const films = {}, seen = new Set(), todo = []; let asked = 0;
+  const films = {}, seen = new Set(), todo = []; let asked = 0, broken = 0;
   const add = (it) => file(films, it, [it.Id, (it.ImageTags || {}).Primary || ""]);
-  const take = (it, deep) => { if (it.Type === "Movie") add(it); else if (FOLDERS.includes(it.Type) && deep < 4 && !seen.has(it.Id) && !/^(tvshows|music|books|livetv)$/.test(it.CollectionType || "")) { seen.add(it.Id); todo.push({ id: it.Id, deep }); } };
+  const take = (it, deep) => { if (!FOLDERS.includes(it.Type)) { if (!/^(Series|Season|Episode|Audio|MusicAlbum|MusicArtist|Person|Book|Photo|TvChannel)$/.test(it.Type || "")) add(it); } else if (deep < 4 && !seen.has(it.Id) && !/^(tvshows|music|books|livetv)$/.test(it.CollectionType || "")) { seen.add(it.Id); todo.push({ id: it.Id, deep }); } };
   listed(await app.jellyfin("/UserViews")).forEach((v) => take(Object.assign({}, v, { Type: FOLDERS.includes(v.Type) ? v.Type : "UserView" }), 0));
   listed(await app.jellyfin("/Items", { recursive: true, filters: "IsFavorite", includeItemTypes: "Movie", fields: "ProviderIds", limit: 1000 }).catch(() => [])).forEach((x) => take(x, 9));
   let busy = 0;
@@ -272,22 +272,26 @@ async function walk() {
       const f = todo.shift(); if (!f) { if (!busy) return; await new Promise((r) => setTimeout(r, 50)); continue; }
       busy++;
       try {
-        for (let from = 0; from < 1500 && asked < 250; from += 100) {      // a catalogue can go on for ever, so there's a limit
-          asked++; const some = listed(await app.jellyfin("/Items", { parentId: f.id, fields: "ProviderIds", startIndex: from, limit: 100 }));
-          some.forEach((x) => take(x, f.deep + 1)); if (some.length < 100) break;
+        // A server can send fewer at a time than it's asked for, so a list only ends when there's nothing new. One can go on for ever, so there's a limit
+        const had = new Set();
+        for (let from = 0, step = 0; from < 1500 && asked < 1500; from += step) {
+          asked++; const ask = () => app.jellyfin("/Items", { parentId: f.id, fields: "ProviderIds", startIndex: from, limit: 100 });
+          const some = listed(await ask().catch(() => new Promise((r) => setTimeout(r, 1500)).then(ask))).filter((x) => x && x.Id && !had.has(x.Id));
+          if (!some.length) break;
+          some.forEach((x) => { had.add(x.Id); take(x, f.deep + 1); }); step = step || some.length;
         }
-      } catch (x) { note("couldn't read a list: " + why(x)); }
+      } catch (x) { broken++; note("couldn't read a list: " + why(x)); }
       busy--;
     }
   };
   await Promise.all([work(), work(), work()]);
-  note("library: " + Object.keys(films).filter((k) => /^tt/.test(k)).length + " films from " + seen.size + " lists, " + asked + " requests" + (asked >= 250 ? ", stopped at the limit" : ""));
+  note("library: " + Object.keys(films).filter((k) => /^tt/.test(k)).length + " films from " + seen.size + " lists, " + asked + " requests" + (broken ? ", " + broken + " failed" : "") + (asked >= 1500 ? ", stopped at the limit" : ""));
   return { at: Date.now(), films };
 }
 async function library() {
-  if (!shelf) try { shelf = (await app.storage.get("library")) || null; } catch (_) {}
+  if (!shelf) try { shelf = (await app.storage.get("library3")) || null; } catch (_) {}
   if (!walking && (!shelf || Date.now() - shelf.at > DAY / 4)) {
-    walking = walk().then((got) => { if (Object.keys(got.films).length) { shelf = got; Promise.resolve(app.storage.set("library", got)).catch(() => {}); } walking = null; }, (x) => { walking = null; note("no library: " + why(x)); if (!shelf) throw x; });
+    walking = walk().then((got) => { if (Object.keys(got.films).length) { shelf = got; Promise.resolve(app.storage.set("library3", got)).catch(() => {}); } walking = null; }, (x) => { walking = null; note("no library: " + why(x)); if (!shelf) throw x; });
     walking.catch(() => {});
   }
   if (!shelf) await walking;                                 // an older list will do while a new one is made
