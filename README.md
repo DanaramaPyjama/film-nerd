@@ -78,7 +78,7 @@ Keep `!Page.IsSeries` as well, as it only covers films.
 
 **With an icon.** For one of Realfin's own icons, swap `<label>` for `<icon size="28">film</icon>`, and make the width the same as the height.
 
-For the open book that Skimpy Pyjamas uses, copy the two pictures in [skin-icons](skin-icons) into your skin's folder. White shows normally, and black shows when the button's selected:
+For the clapperboard that Skimpy Pyjamas uses, copy the two pictures in [skin-icons](skin-icons) into your skin's folder. White shows normally, and black shows when the button's selected:
 
 ```xml
 <control type="group">
