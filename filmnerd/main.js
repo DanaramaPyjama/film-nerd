@@ -1,5 +1,5 @@
-// Film Nerd 1.5: how a film was made, who made it and how it came out. The words are Wikipedia's, the facts are Wikidata's and the pictures are your own server's.
-const AGENT = "FilmNerd/1.5 (Realfin add-on; https://github.com/DanaramaPyjama/film-nerd)";
+// Film Nerd 1.0.0: how a film was made, who made it and how it came out. The words are Wikipedia's, the facts are Wikidata's and the pictures are your own server's.
+const AGENT = "FilmNerd/1.0.0 (Realfin add-on; https://github.com/DanaramaPyjama/film-nerd)";
 const why = (x) => String((x && x.message) || x || "no reason given").slice(0, 300);
 const clean = (x) => String(x === undefined || x === null ? "" : x).trim();
 const guid = (x) => { const m = clean(x).match(/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/i); return m ? m[0] : clean(x); };
