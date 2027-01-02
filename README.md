@@ -38,6 +38,8 @@ Films only, and in English only.
 
 Hold OK on a film and choose **Film Nerd**. Left and right turn the pages. OK goes to the contents, and OK on a line there jumps to it.
 
+If your skin has a button for it in the player, the film pauses while you read and carries on when you close it. You can turn that off in Film Nerd's settings.
+
 "In your library" means anything in your server's libraries, collections, catalogues or favourites. It reads those lists the first time, which can take a while, and keeps them on your device.
 
 ## Worth knowing
@@ -48,11 +50,11 @@ Hold OK on a film and choose **Film Nerd**. Left and right turn the pages. OK go
 
 ## A button for your skin
 
-[Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) has a button for it on Details, and you can add one to yours. It needs two things from the add-on:
+[Skimpy Pyjamas](https://github.com/DanaramaPyjama/skimpy-pyjamas) has a button for it on Details and one in the player, and you can add them to yours. It needs two things from the add-on:
 
 | Use | What it does |
 | --- | --- |
-| `RunScript(filmnerd.show,$INFO[Page.Id])` | Opens Film Nerd for the film on the page |
+| `RunScript(filmnerd.show,$INFO[Page.Id])` | Opens Film Nerd for the film on the page, or the one playing |
 | `!String.IsEmpty(Addon.Info(filmnerd.ready))` | True while the add-on is on, so the button can hide without it |
 
 Keep `!Page.IsSeries` as well, as it only covers films.

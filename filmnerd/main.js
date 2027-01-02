@@ -1,5 +1,5 @@
-// Film Nerd 1.0.0: how a film was made, who made it and how it came out. The words are Wikipedia's, the facts are Wikidata's and the pictures are your own server's.
-const AGENT = "FilmNerd/1.0.0 (Realfin add-on; https://github.com/DanaramaPyjama/film-nerd)";
+// Film Nerd 1.1.0: how a film was made, who made it and how it came out. The words are Wikipedia's, the facts are Wikidata's and the pictures are your own server's.
+const AGENT = "FilmNerd/1.1.0 (Realfin add-on; https://github.com/DanaramaPyjama/film-nerd)";
 const why = (x) => String((x && x.message) || x || "no reason given").slice(0, 300);
 const clean = (x) => String(x === undefined || x === null ? "" : x).trim();
 const guid = (x) => { const m = clean(x).match(/[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}/i); return m ? m[0] : clean(x); };
@@ -124,7 +124,7 @@ let booklet = null, pages = [], contents = [], people = [], films = [], mine = [
 const kept = {};                                             // booklets already made since Realfin started
 const page = (x) => Object.assign({ title: "", label2: "", plot: "", meta: "", badge: "" }, x);
 app.list("pages", () => pages);
-app.on("crew", () => { if (people.length) app.open("people"); });      // OK on the people page
+app.on("crew", () => { if (people.length) turnTo("people"); });      // OK on the people page
 app.list("contents", () => contents);
 app.list("people", () => people, { onSelect: (p) => meet(people.find((x) => x.id === (p && p.id)) || p) });
 app.list("mine", () => mine, { onSelect: (f) => see(mine, f) });
@@ -233,6 +233,25 @@ async function known(p) {
   try { listed(await app.jellyfin("/Items", { personIds: p.here, recursive: true, includeItemTypes: "Movie", fields: "ProviderIds", limit: 300 })).forEach((it) => file(out, it, [it.Id, picture(it, "Primary")])); } catch (_) {}
   return out;
 }
+// Opened over a film that's playing: pause it, and carry on when the last page closes. A film that was already paused is left alone.
+let video = null, paused = false, deep = 0;                  // paused: by us. deep: how many of our pages are open
+const plain = (x) => String(x || "").replace(/-/g, "").toLowerCase();
+const wantsPause = () => { const v = app.settings.get("pause"); return v !== false && v !== "false"; };
+function turnTo(page) { deep++; app.open(page); }
+function pauseFor(id) {
+  deep = 0;
+  if (!wantsPause() || !video || video.state !== "playing" || plain(video.id) !== plain(id)) return;
+  paused = true; Promise.resolve(app.player.pause()).catch((x) => { paused = false; note("couldn't pause: " + why(x)); });
+}
+app.on("playback", (e) => {
+  const before = video; video = e && e.id && e.state !== "stopped" ? { id: e.id, state: e.state } : null;
+  if (!video || (before && before.id !== video.id)) paused = false;
+});
+function carryOn() {
+  if (!paused) return;
+  paused = false; if (video && video.state === "paused") Promise.resolve(app.player.resume()).catch((x) => note("couldn't carry on: " + why(x)));
+}
+app.on("close", () => { deep = Math.max(0, deep - 1); if (!deep) carryOn(); });
 async function open(id, wait) {
   const mine = ++turn; app.set("status", "Looking it up\u2026");
   try {
@@ -242,15 +261,15 @@ async function open(id, wait) {
     library().catch(() => {});                               // so it's ready by the time someone's chosen
     if (mine !== turn) return;
     film = it; const art = picture(it, "Backdrop");
-    if (kept[id]) { show(kept[id]); app.set("status", ""); app.open("reader"); return; }
-    show({ pages: [cover(it, art)], people: [], facts: [] }); app.open("reader");
+    if (kept[id]) { show(kept[id]); app.set("status", ""); turnTo("reader"); return; }
+    show({ pages: [cover(it, art)], people: [], facts: [] }); turnTo("reader");
     const b = await make(it); if (mine !== turn) return;
     if (b.pages.length > 1) { kept[id] = b; show(b); app.set("status", b.stories ? "" : "Nobody's written up how this one was made, so there isn't much here."); } else app.set("status", "There's nothing to read about this one yet.");
-  } catch (x) { if (mine !== turn) return; note(why(x)); app.set("status", "Couldn't look it up: " + why(x) + "."); if (!film) app.toast("Couldn't look it up: " + why(x)); }
+  } catch (x) { if (mine !== turn) return; note(why(x)); app.set("status", "Couldn't look it up: " + why(x) + "."); if (!deep) carryOn(); if (!film) app.toast("Couldn't look it up: " + why(x)); }
 }
 app.on("setting", () => { Object.keys(kept).forEach((k) => delete kept[k]); });      // a new key means new booklets
-app.on("show", (value) => { open(guid(value)); });           // from a skin, with the film's ID
-app.on("filmnerd", (id) => { open(guid(id)); });              // from the hold-OK menu
+app.on("show", (value) => { const id = guid(value); pauseFor(id); open(id); });           // from a skin's Details or player, with the film's ID
+app.on("filmnerd", (id) => { deep = 0; open(guid(id)); });              // from the hold-OK menu
 
 // ---------- Which films are yours: everything in your libraries, collections, catalogues and favourites
 const DAY = 24 * 3600000, FOLDERS = ["BoxSet", "Folder", "CollectionFolder", "UserView", "Playlist"];
@@ -314,7 +333,7 @@ async function meet(p) {
   const now = ++meeting, gone = () => now !== meeting; films = []; mine = [];
   app.set("who", p.title); app.set("did", p.label2); app.set("face", p.thumb || ""); app.set("letters", initials(p.title)); app.set("about", clean(p.plot));
   app.set("minenote", "Looking through your library\u2026"); app.set("filmsnote", "Finding their films\u2026"); app.set("minecount", ""); app.set("filmscount", "");
-  app.refresh("mine"); app.refresh("films"); app.open("person");
+  app.refresh("mine"); app.refresh("films"); turnTo("person");
   const b = booklet, own = film && idOf(film, "imdb"); if (b && b.bios) b.bios.then(() => { if (!gone()) app.set("about", clean(p.plot)); });
   try {
     let all = b && b.credits ? await b.credits.catch(() => null) : null;
