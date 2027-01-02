@@ -124,7 +124,7 @@ If the pictures don't show, use their full address instead: `file:///sdcard/Andr
 
 ## Credits
 
-Thanks to Doc, who makes Realfin, Viren, who makes [AIOStreams](https://github.com/Viren070/AIOStreams), and Din (Cedya), who makes [AIOMetadata](https://github.com/cedya77/aiometadata).
+Thanks to Doc, who makes Realfin, Viren, who makes [AIOStreams](https://github.com/Viren070/AIOStreams), and Cedya & Din, who make [AIOMetadata](https://github.com/cedya77/aiometadata).
 
 - Words from [Wikipedia](https://en.wikipedia.org) and its contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They're shortened, and each film's article is named on its last page.
 - Facts from [Wikidata](https://www.wikidata.org), under CC0.
